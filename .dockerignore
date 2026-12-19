@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+.pytest_cache
+*.py[cod]
+*.egg-info
+.env
+data/*.db
+data/*.db-*
+data/*.sqlite*
+qdrant_storage
+models
+dist
+build

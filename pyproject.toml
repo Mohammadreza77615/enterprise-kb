@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprise-kb"
+version = "0.1.0"
+description = "Local enterprise knowledge assistant with hybrid retrieval"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.30,<1",
+  "pydantic>=2.8,<3",
+  "langgraph>=1,<2",
+  "httpx>=0.27,<1",
+  "python-dotenv>=1,<2",
+  "PyYAML>=6,<7",
+  "sentence-transformers>=5,<7",
+  "torch>=2.5,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["enterprise_kb*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
